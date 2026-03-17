@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Balloon Game 🎈</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(skyblue, white);
+    }
+
+    .balloon {
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+    }
+
+    #score {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+
+<audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+let score = 0;
+
+function createBalloon() {
+  let balloon = document.createElement("div");
+  balloon.classList.add("balloon");
+
+  balloon.style.background = 
+    "hsl(" + Math.random()*360 + ",70%,60%)";
+
+  balloon.style.left = Math.random()*window.innerWidth + "px";
+  balloon.style.top = window.innerHeight + "px";
+
+  document.body.appendChild(balloon);
+
+  let speed = Math.random()*3 + 2;
+
+  let move = setInterval(() => {
+    balloon.style.top = (balloon.offsetTop - speed) + "px";
+
+    if (balloon.offsetTop < -100) {
+      balloon.remove();
+      clearInterval(move);
+    }
+  }, 20);
+
+  balloon.onclick = () => {
+    document.getElementById("popSound").play();
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+
+    balloon.style.background = "transparent";
+    balloon.innerHTML = "💥";
+
+    setTimeout(() => balloon.remove(), 200);
+    clearInterval(move);
+  };
+}
+
+setInterval(createBalloon, 800);
+</script>
+
+</body>
+</html>
